@@ -4,3 +4,7 @@
 molecule/kvm/.vagrant
 .vscode
 .ansible
+session
+.astro
+node_modules
+dist
