@@ -83,8 +83,9 @@ AllowedIPs = {{ wg_addr.split('/')[0] }}/128
 {%      endfor %}
 {%      endif %}
 {%     endif %}
-{%     if hostvars[host].wireguard_persistent_keepalive is defined and hostvars[host].wireguard_endpoint is defined and hostvars[host].wireguard_endpoint != "" %}
-PersistentKeepalive = {{hostvars[host].wireguard_persistent_keepalive}}
+{%     set wg_keepalive = wireguard_persistent_keepalive | default(hostvars[host].wireguard_persistent_keepalive | default(none)) %}
+{%     if wg_keepalive is not none and (hostvars[host].wireguard_endpoint | default(host)) != "" %}
+PersistentKeepalive = {{ wg_keepalive }}
 {%     endif %}
 {%     if (
          hostvars[host].wireguard_dc is defined and
